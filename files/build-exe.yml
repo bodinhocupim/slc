@@ -1,0 +1,38 @@
+name: Gerar SilencioCut.exe
+
+on:
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+  push:
+    tags:
+      - "v*"                # ao publicar uma versão (v1.0, v1.1...)
+
+permissions:
+  contents: write           # necessário para anexar o .exe na Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install pyinstaller numpy yt-dlp faster-whisper
+
+      - name: Gerar o .exe
+        run: pyinstaller --onefile --windowed --name SilencioCut --collect-submodules yt_dlp --collect-all faster_whisper --collect-all ctranslate2 SilencioCut_PRO_Moderno.py
+
+      - name: Guardar o .exe (baixar na aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SilencioCut-Windows
+          path: dist/SilencioCut.exe
+
+      - name: Anexar o .exe na Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SilencioCut.exe

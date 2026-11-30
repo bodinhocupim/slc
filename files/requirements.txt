@@ -1,0 +1,4 @@
+numpy
+yt-dlp
+# opcional (legendas automáticas; o app oferece instalar):
+# faster-whisper

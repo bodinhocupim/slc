@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.silenciocut/
+*.log
+# arquivos gerados pelo app
+*.mp4
+*.mov
+*.mkv
+*.ass
